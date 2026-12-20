@@ -10,6 +10,10 @@ def parse_equation(expression: str):
     # Unpacking assigns the first item to lhs and the second to rhs.
     lhs, rhs = lhsrhs
 
+    # Remove surrounding whitespace before checking whether each side is empty.
+    lhs = lhs.strip()
+    rhs = rhs.strip()
+
     if not lhs:
         raise ValueError("Missing left-hand expression")
 
@@ -18,5 +22,4 @@ def parse_equation(expression: str):
     
 
     # Return a tuple of two strings; the comma creates the tuple without parentheses.
-    # strip() removes leading and trailing whitespace from each side.
-    return lhs.strip(), rhs.strip()
+    return lhs, rhs

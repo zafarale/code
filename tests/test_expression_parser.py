@@ -8,6 +8,12 @@ def test_parse_algebraic_equation():
     assert rhs == "10"
 
 
+def test_removes_surrounding_whitespace():
+    lhs, rhs = parse_equation("  x + 2 = 10  ")
+    assert lhs == "x + 2"
+    assert rhs == "10"
+
+
 def test_rejects_incomplete_equations():
 
     invalid_equations = [
@@ -18,7 +24,7 @@ def test_rejects_incomplete_equations():
         "10=",
         "=",
         "",
-        # The parser currently checks for empty sides before stripping spaces.
+        # A side containing only spaces is also empty.
         "   = 10",
         "x =   "
     ]
