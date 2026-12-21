@@ -58,20 +58,16 @@ bool parse_equation(const char expression[], int sides[4])
     }
 
     /* For "x=10", the left range is [0, 1) and the right range is [2, 4). */
-    int left_start = 0;
-    int left_end = position;
-    int right_start = position + 1;
-    int right_end = length;
+    int left_start = skip_leading_spaces(expression, 0, position);
+    int left_end = skip_trailing_spaces(expression, left_start, position);
+    int right_start = skip_leading_spaces(expression, position + 1, length);
+    int right_end = skip_trailing_spaces(expression, right_start, length);
 
-    /* Equal boundaries mean an empty range. || means "or". */
+    /* Equal boundaries mean an empty range. || means "or":
+       reject either empty side after removing surrounding spaces. */
     if (left_start == left_end || right_start == right_end) {
         return false;
     }
-
-    left_start = skip_leading_spaces(expression, left_start, left_end);
-    left_end = skip_trailing_spaces(expression, left_start, left_end);
-    right_start = skip_leading_spaces(expression, right_start, right_end);
-    right_end = skip_trailing_spaces(expression, right_start, right_end);
 
     /* Instead of copying the sides into new strings, record where each starts
        and how many characters it contains. The caller can use these values
