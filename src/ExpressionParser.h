@@ -2,17 +2,10 @@
 #define EXPRESSION_PARSER_H
 
 #include <stdbool.h>
-#include <stddef.h>
 
-typedef struct {
-    bool valid;
-    size_t lhs_start;
-    size_t lhs_length;
-    size_t rhs_start;
-    size_t rhs_length;
-} EquationParts;
-
-/* Ranges refer to the unchanged input and are meaningful when valid is true. */
-EquationParts parse_equation(const char expression[]);
+/* On success: sides contains left start, left length, right start, right length.
+   On failure: sides is unchanged. The input is never modified.
+   Assumes a valid input string and output array, and a length that fits in int. */
+bool parse_equation(const char expression[], int sides[4]);
 
 #endif

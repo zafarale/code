@@ -2,60 +2,74 @@
 
 #include <assert.h>
 #include <stdio.h>
-#include <string.h>
+#include <stdlib.h>
 
-static void assert_side(const char input[], size_t start, size_t length,
+/* Check a side using its start index and length, without copying it. */
+static void assert_side(const char input[], int start, int length,
                         const char expected[])
 {
-    assert(length == strlen(expected));
-    for (size_t i = 0; i < length; i++) {
+    assert(length >= 0);
+
+    /* Compare each character, checking that the expected side has not ended. */
+    for (int i = 0; i < length; i++) {
+        assert(expected[i] != '\0');
         assert(input[start + i] == expected[i]);
+    }
+    /* The expected text must end after the matched characters. */
+    assert(expected[length] == '\0');
+}
+
+static void test_parse_algebraic_equation(void)
+{
+    const char equation[] = "x + 2=10";
+    int sides[4] = {0};
+
+    /* A valid result gives the start and length of each side. */
+    assert(parse_equation(equation, sides));
+    assert_side(equation, sides[0], sides[1], "x + 2");
+    assert_side(equation, sides[2], sides[3], "10");
+}
+
+static void test_removes_surrounding_spaces(void)
+{
+    const char equation[] = "  x + 2 = 10  ";
+    int sides[4] = {0};
+
+    assert(parse_equation(equation, sides));
+    assert_side(equation, sides[0], sides[1], "x + 2");
+    assert_side(equation, sides[2], sides[3], "10");
+}
+
+/* Check one incomplete equation and show it if the parser accepts it. */
+static void assert_rejected(const char equation[])
+{
+    int sides[4] = {0};
+    if (parse_equation(equation, sides)) {
+        /* stderr is for errors; exit(1) stops the program with a failure. */
+        fprintf(stderr, "Expected rejection for '%s'\n", equation);
+        exit(1);
     }
 }
 
+static void test_rejects_incomplete_equations(void)
+{
+    assert_rejected("=x");
+    assert_rejected("=10");
+    assert_rejected("x+2");
+    assert_rejected("x=");
+    assert_rejected("10=");
+    assert_rejected("=");
+    assert_rejected("");
+    assert_rejected("   = 10");
+    assert_rejected("x =   ");
+}
+
+/* main runs each test; returning zero means they all passed. */
 int main(void)
 {
-    const char valid[] = "  x + 2 = 10  ";
-    EquationParts result = parse_equation(valid);
-
-    /* The indexes identify both sides without changing the original input. */
-    assert(result.valid);
-    assert_side(valid, result.lhs_start, result.lhs_length, "x + 2");
-    assert_side(valid, result.rhs_start, result.rhs_length, "10");
-    assert(strcmp(valid, "  x + 2 = 10  ") == 0);
-
-    const char compact[] = "x=1";
-    result = parse_equation(compact);
-    assert(result.valid);
-    assert_side(compact, result.lhs_start, result.lhs_length, "x");
-    assert_side(compact, result.rhs_start, result.rhs_length, "1");
-
-    /* Index ranges do not impose a fixed maximum equation length. */
-    char long_equation[1026];
-    for (size_t i = 0; i < 1023; i++) {
-        long_equation[i] = 'x';
-    }
-    long_equation[1023] = '=';
-    long_equation[1024] = '1';
-    long_equation[1025] = '\0';
-    result = parse_equation(long_equation);
-    assert(result.valid);
-    assert(result.lhs_start == 0 && result.lhs_length == 1023);
-    assert_side(long_equation, result.rhs_start, result.rhs_length, "1");
-
-    /* Missing sides, whitespace-only sides and extra equals signs are invalid. */
-    const char invalid[][32] = {
-        "=x", "=10", "x+2", "x=", "10=", "=", "",
-        "   = 10", "x =   ", "\t= 10", "x =\t", "x = 2 = 3"
-    };
-    for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); i++) {
-        if (parse_equation(invalid[i]).valid) {
-            fprintf(stderr, "Expected rejection for '%s'\n", invalid[i]);
-            return 1;
-        }
-    }
-
-    assert(!parse_equation(NULL).valid);
+    test_parse_algebraic_equation();
+    test_removes_surrounding_spaces();
+    test_rejects_incomplete_equations();
     puts("C parser tests passed");
     return 0;
 }

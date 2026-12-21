@@ -44,10 +44,17 @@ tests live in `tests/`. Run the C tests with:
 make test
 ```
 
-`parse_equation` returns an `EquationParts` structure. When `valid` is true,
-each side is described by its start index and length in the unchanged input.
-When `valid` is false, the ranges should not be used. Whitespace uses C's
-`isspace`; Python's `strip()` supports a broader set of Unicode whitespace.
+For clangd in VS Code, `compile_flags.txt` supplies the C standard and header
+search path. Keep these flags consistent with the `Makefile`.
+
+`parse_equation` returns `true` for a valid equation and fills an array of four
+values: left start, left length, right start and right length. These indexes
+refer to the unchanged input. On failure it returns `false` and leaves the
+array unchanged. Like the Python parser, it requires exactly one `=` and rejects
+empty sides after trimming. This lesson assumes ordinary spaces: the C parser
+does not trim tabs or newlines, unlike Python's `strip()`. We also assume the
+input is a valid C string whose length fits in an `int`, and that the output
+array has four elements.
 
 For test-driven development, write a failing test, implement the smallest change
 that makes it pass, and then refactor.

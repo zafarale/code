@@ -1,64 +1,88 @@
 #include "ExpressionParser.h"
 
-#include <ctype.h>
+/* A negative value cannot be an index, so it can signal an invalid equation. */
+static const int INVALID = -1;
 
-EquationParts parse_equation(const char expression[])
+/* Find the index and check that there is exactly one equals sign.
+   A C string ends with '\0'; indexes start at zero. */
+static int find_equals(const char expression[])
 {
-    /* A false result means that the input is not a complete equation. */
-    EquationParts result = {0};
-    if (expression == NULL) {
-        return result;
+    int position = INVALID;
+    /* Start at index 0. Check each character until '\0' marks the end.
+       After each character, index++ moves to the next one. */
+    for (int index = 0; expression[index] != '\0'; index++) {
+        if (expression[index] == '=') {
+            if (position != INVALID) {
+                return INVALID;
+            }
+            position = index;
+        }
+    }
+    return position;
+}
+
+/* A range includes start but not end. Move start past leading spaces. */
+static int skip_leading_spaces(const char expression[], int start, int end)
+{
+    while (start < end && expression[start] == ' ') {
+        start++;
+    }
+    return start;
+}
+
+/* Since end is excluded, end - 1 is the last character in the range.
+   && checks that the range is not empty before reading that character. */
+static int skip_trailing_spaces(const char expression[], int start, int end)
+{
+    while (end > start && expression[end - 1] == ' ') {
+        end--;
+    }
+    return end;
+}
+
+/* const means the function reads the input without changing its characters.
+   sides holds the start index and length of each side when the result is true. */
+bool parse_equation(const char expression[], int sides[4])
+{
+    /* A negative result means no '=' or more than one.
+       Zero is a valid index, even though its left side is empty. */
+    int position = find_equals(expression);
+    if (position < 0) {
+        return false;
     }
 
-    size_t length = 0;
-    size_t equals = 0;
-    bool found_equals = false;
-
-    /* Count characters and find exactly one equals sign. */
+    /* Count characters up to the final '\0'. */
+    int length = 0;
     while (expression[length] != '\0') {
-        if (expression[length] == '=') {
-            if (found_equals) {
-                return result;
-            }
-            equals = length;
-            found_equals = true;
-        }
         length++;
     }
-    if (!found_equals) {
-        return result;
-    }
 
-    /* Each side starts as a range: start is included, end is excluded. */
-    size_t left_start = 0;
-    size_t left_end = equals;
-    size_t right_start = equals + 1;
-    size_t right_end = length;
+    /* For "x=10", the left range is [0, 1) and the right range is [2, 4). */
+    int left_start = 0;
+    int left_end = position;
+    int right_start = position + 1;
+    int right_end = length;
 
-    /* Move the range boundaries past surrounding whitespace. */
-    while (left_start < left_end && isspace((unsigned char)expression[left_start])) {
-        left_start++;
-    }
-    while (left_end > left_start && isspace((unsigned char)expression[left_end - 1])) {
-        left_end--;
-    }
-    while (right_start < right_end && isspace((unsigned char)expression[right_start])) {
-        right_start++;
-    }
-    while (right_end > right_start && isspace((unsigned char)expression[right_end - 1])) {
-        right_end--;
-    }
-
-    /* Check after trimming, so a whitespace-only side is also rejected. */
+    /* Equal boundaries mean an empty range. || means "or". */
     if (left_start == left_end || right_start == right_end) {
-        return result;
+        return false;
     }
 
-    /* Return the position and length of each side without changing the input. */
-    result.valid = true;
-    result.lhs_start = left_start;
-    result.lhs_length = left_end - left_start;
-    result.rhs_start = right_start;
-    result.rhs_length = right_end - right_start;
-    return result;
+    left_start = skip_leading_spaces(expression, left_start, left_end);
+    left_end = skip_trailing_spaces(expression, left_start, left_end);
+    right_start = skip_leading_spaces(expression, right_start, right_end);
+    right_end = skip_trailing_spaces(expression, right_start, right_end);
+
+    /* Instead of copying the sides into new strings, record where each starts
+       and how many characters it contains. The caller can use these values
+       to read both sides from the original input.
+
+       For "  x + 2 = 10  ", the values are 2, 5, 10 and 2:
+       "x + 2" starts at index 2 and has 5 characters;
+       "10" starts at index 10 and has 2 characters. */
+    sides[0] = left_start;              /* Start of the left side. */
+    sides[1] = left_end - left_start;   /* Length of the left side. */
+    sides[2] = right_start;             /* Start of the right side. */
+    sides[3] = right_end - right_start; /* Length of the right side. */
+    return true;
 }
