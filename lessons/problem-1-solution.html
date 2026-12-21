@@ -52,7 +52,7 @@
           <p>Remove leading and trailing whitespace from both sides before asking whether either side is empty.</p>
         </div>
         <div class="two-column">
-          <div class="code-card">
+          <div class="code-card" data-ec-example="solution-validation">
             <div class="code-header"><span>PYTHON</span><span>src/ExpressionParser.py</span></div>
             <pre><code><span class="code-muted"># Give each side a name.</span>
 lhs, rhs = lhsrhs
@@ -71,6 +71,7 @@ rhs = rhs.strip()
           </div>
           <div>
             <h3>Why does this work?</h3>
+            <p hidden data-ec-explanation><strong>A</strong> removes surrounding whitespace. <strong>B</strong> then checks whether the left side is empty.</p>
             <p><code>strip()</code> returns a new string without whitespace at its beginning or end. Assigning it back updates what <code>lhs</code> or <code>rhs</code> refers to.</p>
             <p>Now a side containing only spaces becomes <code>""</code>. The existing <code>if not</code> check can spot it and raise <code>ValueError</code>.</p>
             <div class="callout"><strong>Inside stays inside</strong><p><code>strip()</code> doesn't remove spaces in the middle: <code>" x + 2 ".strip()</code> becomes <code>"x + 2"</code>.</p></div>
@@ -92,7 +93,7 @@ rhs = rhs.strip()
           </div>
           <h3>Check out the solution</h3>
           <p>Save your own changes first. From the project folder, fetch the branch, check out the next commit, and run the tests:</p>
-          <div class="code-card"><pre><code>git fetch origin python
+          <div class="code-card" data-ec-language="bash" data-ec-title="Check out the solution" data-ec-line-numbers="false"><pre><code>git fetch origin python
 git switch --detach 93ab4b0ce246
 uv sync
 uv run pytest</code></pre></div>

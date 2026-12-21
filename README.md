@@ -13,8 +13,28 @@ right sides. It does not yet understand or solve the expressions.
 Pages has been enabled and deployed. They introduce strings, functions,
 unpacking, errors, loops and tests using examples from this project.
 
-You can also open [`lessons/index.html`](lessons/index.html) locally. The lessons
-work offline and do not change or execute the Python parser.
+The source pages in [`lessons/`](lessons/) work offline and do not change or
+execute the Python parser. To build the pages with highlighted code frames,
+install Node.js 20 or newer, then run:
+
+```sh
+npm ci
+git fetch origin
+npm run build
+```
+
+Open `dist/lessons/index.html` locally. The generated pages also work offline.
+Run `npm test` to check the lesson build.
+
+Code examples in [`lessons/examples.json`](lessons/examples.json) use line ranges
+from pinned commits on named remote branches. To add another language, add a
+variant to an existing example with its branch, full commit SHA, source path,
+line range, language, label and marker metadata. Fetch its branch history before
+building. Multiple variants appear as language tabs; the labels in the markers
+should match the surrounding explanation. Marker ranges count from the start of
+the snippet, while displayed line numbers match the original file.
+Keep the configured branches on `origin`: the build fails if a pinned commit is
+no longer reachable from its branch.
 
 ## Get started
 
@@ -44,5 +64,6 @@ switching commits.
 
 In the GitHub repository, choose **GitHub Actions** under
 **Settings → Pages → Build and deployment → Source**. The workflow deploys
-`lessons/` when the default branch is updated and can also be run manually
-from that branch in the Actions tab.
+the built pages when the default branch is updated and can also be run manually
+from that branch in the Actions tab. The build fetches branch history to read
+the pinned examples; changing a language branch alone does not deploy the site.
