@@ -35,11 +35,6 @@ EquationParts parse_equation(const char expression[])
     size_t right_start = equals + 1;
     size_t right_end = length;
 
-    /* Reject sides with no characters. */
-    if (left_start == left_end || right_start == right_end) {
-        return result;
-    }
-
     /* Move the range boundaries past surrounding whitespace. */
     while (left_start < left_end && isspace((unsigned char)expression[left_start])) {
         left_start++;
@@ -52,6 +47,11 @@ EquationParts parse_equation(const char expression[])
     }
     while (right_end > right_start && isspace((unsigned char)expression[right_end - 1])) {
         right_end--;
+    }
+
+    /* Check after trimming, so a whitespace-only side is also rejected. */
+    if (left_start == left_end || right_start == right_end) {
+        return result;
     }
 
     /* Return the position and length of each side without changing the input. */
