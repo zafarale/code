@@ -19,7 +19,7 @@ function showSplit() {
   byId("split-output").textContent = JSON.stringify(pieces);
 }
 
-// This models the current Python function's checks, including its whitespace bug.
+// This models the original Python function's checks, including its whitespace bug.
 function checkEquation(text) {
   const parts = text.split("=");
   if (parts.length !== 2) {
@@ -47,7 +47,7 @@ function showEquation() {
   const emptySide = !result.left || !result.right;
   feedback.className = `feedback ${emptySide ? "warning" : "success"}`;
   feedback.textContent = emptySide
-    ? "The parser accepted an empty side after stripping spaces. That's the current bug."
+    ? "The original parser accepted an empty side after stripping spaces. That's the bug."
     : "The parser returns these two sides. It does not check or solve the expressions.";
 }
 

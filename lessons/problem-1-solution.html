@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Problem 1: the solution | Expression Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to solution</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">=</span> Expression Lab</a>
+    <span class="topbar-note">A beginner's field guide to Python</span>
+  </header>
+
+  <div class="page">
+    <aside class="sidebar" aria-label="Solution navigation">
+      <p class="eyebrow">PROBLEM 1 / SOLUTION</p>
+      <nav>
+        <a href="index.html#tests">← Back to the problem</a>
+        <a href="#problem">The problem <span>01</span></a>
+        <a href="#solution">The solution <span>02</span></a>
+        <a href="#check">Check the result <span>03</span></a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon" aria-hidden="true">✳</span>
+        <p><strong>One step at a time.</strong><br>First find the problem, then test the fix.</p>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section class="lesson" id="problem">
+        <div class="section-heading">
+          <div><p class="eyebrow">PROBLEM 1 / THE SOLUTION</p><h1>Spaces aren't<br><em>an expression.</em></h1></div>
+          <p>Let's follow the failing test and see how a small change makes the parser safer.</p>
+        </div>
+        <div class="callout warning">
+          <strong>Remember the problem?</strong>
+          <p>For <code class="preserve-space">"   = 10"</code>, the original parser saw spaces on the left. Because those spaces are still characters, <code>if not lhs</code> didn't treat that side as empty.</p>
+        </div>
+        <div class="concept-grid">
+          <article class="concept"><span class="concept-index">01 / SPLIT</span><h3>Two pieces</h3><p><code class="preserve-space">"   = 10".split("=")</code> produces <code class="preserve-space">["   ", " 10"]</code>.</p></article>
+          <article class="concept"><span class="concept-index">02 / CHECK</span><h3>Spaces count</h3><p><code class="preserve-space">"   "</code> is not an empty string, so the old empty-side check lets it through.</p></article>
+          <article class="concept"><span class="concept-index">03 / CLEAN</span><h3>Remove the edges</h3><p><code class="preserve-space">"   ".strip()</code> gives us <code>""</code>: an empty string.</p></article>
+        </div>
+      </section>
+
+      <section class="lesson" id="solution">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE SMALL CHANGE</p><h2>Clean first.<br>Check second.</h2></div>
+          <p>Remove leading and trailing whitespace from both sides before asking whether either side is empty.</p>
+        </div>
+        <div class="two-column">
+          <div class="code-card">
+            <div class="code-header"><span>PYTHON</span><span>src/ExpressionParser.py</span></div>
+            <pre><code><span class="code-muted"># Give each side a name.</span>
+lhs, rhs = lhsrhs
+
+<span class="code-muted"># Remove spaces around each side.</span>
+lhs = lhs.strip()
+rhs = rhs.strip()
+
+<span class="code-purple">if not</span> lhs:
+    <span class="code-purple">raise</span> ValueError(<span class="code-green">"Missing left-hand expression"</span>)
+
+<span class="code-purple">if not</span> rhs:
+    <span class="code-purple">raise</span> ValueError(<span class="code-green">"Missing right-hand expression"</span>)
+
+<span class="code-purple">return</span> lhs, rhs</code></pre>
+          </div>
+          <div>
+            <h3>Why does this work?</h3>
+            <p><code>strip()</code> returns a new string without whitespace at its beginning or end. Assigning it back updates what <code>lhs</code> or <code>rhs</code> refers to.</p>
+            <p>Now a side containing only spaces becomes <code>""</code>. The existing <code>if not</code> check can spot it and raise <code>ValueError</code>.</p>
+            <div class="callout"><strong>Inside stays inside</strong><p><code>strip()</code> doesn't remove spaces in the middle: <code>" x + 2 ".strip()</code> becomes <code>"x + 2"</code>.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson" id="check">
+        <div class="section-heading">
+          <div><p class="eyebrow">CHECK YOUR WORK</p><h2>Let the tests tell us.</h2></div>
+          <p>We want to reject missing sides without breaking a complete equation.</p>
+        </div>
+        <div class="workbench">
+          <div class="workbench-header"><div><p class="eyebrow">WHAT TO EXPECT</p><h3>Try these examples</h3></div><span class="tag">PROBLEM 1</span></div>
+          <div class="concept-grid">
+            <article class="concept"><span class="concept-index">MISSING LEFT</span><h3><code class="preserve-space">"   = 10"</code></h3><p>Raises <code>ValueError</code>: the left side is empty after stripping.</p></article>
+            <article class="concept"><span class="concept-index">MISSING RIGHT</span><h3><code class="preserve-space">"x =   "</code></h3><p>Raises <code>ValueError</code>: the right side is empty after stripping.</p></article>
+            <article class="concept"><span class="concept-index">BOTH SIDES</span><h3><code>" x + 2 = 10 "</code></h3><p>Returns the tuple <code>("x + 2", "10")</code>.</p></article>
+          </div>
+          <h3>Check out the solution</h3>
+          <p>Save your own changes first. From the project folder, fetch the branch, check out the next commit, and run the tests:</p>
+          <div class="code-card"><pre><code>git fetch origin python
+git switch --detach 93ab4b0ce246
+uv sync
+uv run pytest</code></pre></div>
+          <p>Checking out a commit puts Git in a detached HEAD state. When you're ready to return to the branch, run <code>git switch python</code>.</p>
+          <p class="hint">The tests check the parser; this page explains the fix and does not run Python.</p>
+        </div>
+        <div class="end-note"><span class="end-symbol" aria-hidden="true">✓</span><div><h3>Problem 1, solved.</h3><p>We used a failing test to find a problem, made a small change, and checked that it works.</p><a class="button button-secondary" href="index.html#tests">← Back to the problem</a></div></div>
+      </section>
+      <footer><span>EXPRESSION LAB / PROBLEM 1</span><a href="#problem">Back to top ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>
