@@ -1,8 +1,7 @@
 # Expression parser
 
-Learn Python by building an equation parser, one small step at a time. This
-beginner-friendly project pairs hands-on code and tests with interactive lessons
-about the Python concepts behind them.
+Learn C by building an equation parser, one small step at a time. This
+beginner-friendly project pairs hands-on code and tests with interactive lessons.
 
 The parser currently splits an equation such as `x + 2 = 10` into its left and
 right sides. It does not yet understand or solve the expressions.
@@ -10,11 +9,11 @@ right sides. It does not yet understand or solve the expressions.
 ## Lessons
 
 [Open the interactive lessons](https://zafarale.github.io/code/) once GitHub
-Pages has been enabled and deployed. They introduce strings, functions,
-unpacking, errors, loops and tests using examples from this project.
+Pages has been enabled and deployed. The existing guide introduces Python; C
+examples can be added from this branch.
 
 The source pages in [`lessons/`](lessons/) work offline and do not change or
-execute the Python parser. To build the pages with highlighted code frames,
+execute the parser. To build the pages with highlighted code frames,
 install Node.js 20 or newer, then run:
 
 ```sh
@@ -38,24 +37,24 @@ no longer reachable from its branch.
 
 ## Get started
 
-The project uses Python 3.10, [uv](https://docs.astral.sh/uv/), and pytest.
-Create the virtual environment and install development dependencies:
+The project uses a C99 compiler and `make`. Source code lives in `src/`, and
+tests live in `tests/`. Run the C tests with:
 
 ```sh
-uv sync
+make test
 ```
 
-Source code lives in `src/`, and tests live in `tests/`. Run the tests with:
-
-```sh
-uv run pytest
-```
+`parse_equation` splits a writable string in place. On success, the two output
+pointers refer into that string; keep it alive while using them. On failure it
+returns `false`, and callers must not use the output pointers. The input may
+have been modified. Whitespace uses C's `isspace`; Python's `strip()` supports
+a broader set of Unicode whitespace.
 
 For test-driven development, write a failing test, implement the smallest change
 that makes it pass, and then refactor.
 
-The lessons explore a whitespace validation bug from an earlier version, then
-continue with the [solution to problem 1](lessons/problem-1-solution.html).
+The Python lessons explore a whitespace validation bug from an earlier version,
+then continue with the [solution to problem 1](lessons/problem-1-solution.html).
 Follow the published guide while checking out its commits: older versions of the
 project may not contain later guide pages locally. Save your changes before
 switching commits.
