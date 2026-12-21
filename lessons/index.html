@@ -111,7 +111,7 @@ lhs, rhs = sides
 
         <div class="workbench" id="equation-lab">
           <div class="workbench-header"><div><p class="eyebrow">TRY IT YOURSELF</p><h3>Take an equation apart</h3></div><span class="tag">PARSER MODEL</span></div>
-          <p>See what the current parser does with an equals sign. This browser example models the project's Python code; it doesn't execute Python.</p>
+          <p>See what an earlier version of the parser did with an equals sign. This browser example models the original code; it doesn't execute Python.</p>
           <label for="equation-input">Your equation</label>
           <input id="equation-input" type="text" value="x + 2 = 10" maxlength="100" autocomplete="off">
           <div class="examples" aria-label="Example equations">
@@ -152,7 +152,7 @@ lhs, rhs = sides
             <h3>Read it like a sentence</h3>
             <p><code>if</code> asks a question. <code>!=</code> means “is not equal to”. If the answer is yes, Python runs the indented lines.</p>
             <p><code>not lhs</code> is true when <code>lhs</code> is an empty string. <code>raise ValueError</code> stops the function and reports a problem with the input.</p>
-            <div class="callout warning"><strong>A bug we're learning from</strong><p>A string of spaces isn't empty. The current parser checks before calling <code>strip()</code>, so it mistakenly accepts <code>"   = 10"</code>. A test catches this.</p></div>
+            <div class="callout warning"><strong>A bug we're learning from</strong><p>A string of spaces isn't empty. The original parser checked before calling <code>strip()</code>, so it mistakenly accepted <code>"   = 10"</code>. A test catches this.</p></div>
           </div>
         </div>
       </section>
@@ -170,7 +170,7 @@ lhs, rhs = sides
 
         <div class="workbench" id="step-lab">
           <div class="workbench-header"><div><p class="eyebrow">FOLLOW ALONG</p><h3>Walk through the test</h3></div><span class="tag">STEP BY STEP</span></div>
-          <p>Press “Next step” to follow three examples through the test. This model includes the current whitespace bug.</p>
+          <p>Press “Next step” to follow three examples through the test. This model shows the original whitespace bug.</p>
           <div class="step-items" aria-label="Equations being tested">
             <div class="step-item" data-step-item="0"><span>FIRST</span><strong>=x</strong></div>
             <div class="step-item" data-step-item="1"><span>SECOND</span><strong>x+2</strong></div>
@@ -191,17 +191,26 @@ lhs, rhs = sides
         <div class="workbench">
           <p class="eyebrow">YOUR TURN</p>
           <h3>Something to think about</h3>
-          <p>The test expects <code>"   = 10"</code> and <code>"x =   "</code> to be rejected. Right now, spaces make each missing side look like it contains something.</p>
+          <details>
+            <summary>Start from the problem commit</summary>
+            <p>Save your changes first. Then, from the project folder, check out the starter code and run its tests:</p>
+            <div class="code-card"><pre><code>git switch --detach d61c37c
+uv sync
+uv run pytest</code></pre></div>
+            <p>The whitespace test fails at this commit. Keep the published guide open while switching commits: older checkouts may not contain the solution page locally.</p>
+          </details>
+          <p>The test expects <code>"   = 10"</code> and <code>"x =   "</code> to be rejected. In the original code, spaces made each missing side look like it contained something.</p>
           <ol>
             <li>What does <code>"   ".strip()</code> return?</li>
             <li>When should the parser remove spaces: before or after it checks each side?</li>
-            <li>Try changing <code>parse_equation</code> in <code>src/ExpressionParser.py</code>, then run <code>uv run pytest</code>. Do the tests pass? Does <code>"x + 2 = 10"</code> still work?</li>
+            <li>What would you change in <code>parse_equation</code> to make the test pass without breaking <code>"x + 2 = 10"</code>?</li>
           </ol>
           <details>
             <summary>Need a hint?</summary>
             <p>Look at where <code>lhs</code> and <code>rhs</code> are unpacked. Try removing their surrounding spaces before checking whether either one is empty.</p>
           </details>
-          <p class="hint">The examples on this page show the starter code. They won't change when you edit the Python file; run the tests to check your own changes.</p>
+          <p class="hint">These examples show the original code. They won't change when you edit the Python file.</p>
+          <p><a class="button button-primary" href="problem-1-solution.html">Continue to the solution <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 

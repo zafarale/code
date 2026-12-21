@@ -34,8 +34,11 @@ uv run pytest
 For test-driven development, write a failing test, implement the smallest change
 that makes it pass, and then refactor.
 
-One test currently fails for equations with a whitespace-only side. The lessons
-include this as an exercise to investigate and fix.
+The lessons explore a whitespace validation bug from an earlier version, then
+continue with the [solution to problem 1](lessons/problem-1-solution.html).
+Follow the published guide while checking out its commits: older versions of the
+project may not contain later guide pages locally. Save your changes before
+switching commits.
 
 ## Publish the lessons
 
