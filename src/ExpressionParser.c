@@ -1,39 +1,64 @@
 #include "ExpressionParser.h"
 
 #include <ctype.h>
-#include <string.h>
 
-static char *trim(char *text)
+EquationParts parse_equation(const char expression[])
 {
-    while (isspace((unsigned char)*text)) {
-        text++;
+    /* A false result means that the input is not a complete equation. */
+    EquationParts result = {0};
+    if (expression == NULL) {
+        return result;
     }
 
-    char *end = text + strlen(text);
-    while (end > text && isspace((unsigned char)end[-1])) {
-        *--end = '\0';
+    size_t length = 0;
+    size_t equals = 0;
+    bool found_equals = false;
+
+    /* Count characters and find exactly one equals sign. */
+    while (expression[length] != '\0') {
+        if (expression[length] == '=') {
+            if (found_equals) {
+                return result;
+            }
+            equals = length;
+            found_equals = true;
+        }
+        length++;
     }
-    return text;
-}
-
-bool parse_equation(char *expression, char **lhs, char **rhs)
-{
-    if (expression == NULL || lhs == NULL || rhs == NULL) {
-        return false;
-    }
-
-    char *equals = strchr(expression, '=');
-    if (equals == NULL || strchr(equals + 1, '=') != NULL) {
-        return false;
-    }
-
-    *equals = '\0';
-    *lhs = trim(expression);
-    *rhs = trim(equals + 1);
-
-    if (**lhs == '\0' || **rhs == '\0') {
-        return false;
+    if (!found_equals) {
+        return result;
     }
 
-    return true;
+    /* Each side starts as a range: start is included, end is excluded. */
+    size_t left_start = 0;
+    size_t left_end = equals;
+    size_t right_start = equals + 1;
+    size_t right_end = length;
+
+    /* Reject sides with no characters. */
+    if (left_start == left_end || right_start == right_end) {
+        return result;
+    }
+
+    /* Move the range boundaries past surrounding whitespace. */
+    while (left_start < left_end && isspace((unsigned char)expression[left_start])) {
+        left_start++;
+    }
+    while (left_end > left_start && isspace((unsigned char)expression[left_end - 1])) {
+        left_end--;
+    }
+    while (right_start < right_end && isspace((unsigned char)expression[right_start])) {
+        right_start++;
+    }
+    while (right_end > right_start && isspace((unsigned char)expression[right_end - 1])) {
+        right_end--;
+    }
+
+    /* Return the position and length of each side without changing the input. */
+    result.valid = true;
+    result.lhs_start = left_start;
+    result.lhs_length = left_end - left_start;
+    result.rhs_start = right_start;
+    result.rhs_length = right_end - right_start;
+    return result;
 }

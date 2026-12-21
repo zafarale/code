@@ -44,11 +44,10 @@ tests live in `tests/`. Run the C tests with:
 make test
 ```
 
-`parse_equation` splits a writable string in place. On success, the two output
-pointers refer into that string; keep it alive while using them. On failure it
-returns `false`, and callers must not use the output pointers. The input may
-have been modified. Whitespace uses C's `isspace`; Python's `strip()` supports
-a broader set of Unicode whitespace.
+`parse_equation` returns an `EquationParts` structure. When `valid` is true,
+each side is described by its start index and length in the unchanged input.
+When `valid` is false, the ranges should not be used. Whitespace uses C's
+`isspace`; Python's `strip()` supports a broader set of Unicode whitespace.
 
 For test-driven development, write a failing test, implement the smallest change
 that makes it pass, and then refactor.
