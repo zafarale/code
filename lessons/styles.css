@@ -107,6 +107,10 @@ pre code { color: inherit; font-size: inherit; overflow-wrap: normal; }
 .code-muted { color: #a0adbf; }
 .code-purple { color: #c8b7ff; }
 .code-green { color: #9de5c6; }
+.example-group { min-width: 0; }
+.example-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.example-tabs button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); }
+.example-tabs button[aria-selected="true"] { border-color: var(--purple); background: #29243d; }
 .callout, .mini-lesson { border: 1px solid #494765; border-radius: 10px; background: #1d1b2c; }
 .callout { padding: 16px; font-size: .86rem; }
 .callout strong { color: #e4ddff; }

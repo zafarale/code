@@ -23,12 +23,25 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install lesson dependencies
+        run: npm ci
+      - name: Test lesson build
+        run: npm test
+      - name: Build lessons
+        run: npm run build
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload lessons
         uses: actions/upload-pages-artifact@v3
         with:
-          path: lessons
+          path: dist/lessons
       - name: Deploy lessons
         id: deployment
         uses: actions/deploy-pages@v4

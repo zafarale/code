@@ -1,0 +1,26 @@
+{
+  "starter-validation": [
+    {
+      "label": "Python",
+      "language": "python",
+      "branch": "python",
+      "commit": "d61c37cbc78189dba7327eb0c842b68a4e2daa5c",
+      "path": "src/ExpressionParser.py",
+      "startLine": 5,
+      "endLine": 14,
+      "markers": "{\"A\":1} {\"B\":9}"
+    }
+  ],
+  "solution-validation": [
+    {
+      "label": "Python",
+      "language": "python",
+      "branch": "python",
+      "commit": "93ab4b0ce2460f5bbbb32af7ad24aa74f4ce093e",
+      "path": "src/ExpressionParser.py",
+      "startLine": 10,
+      "endLine": 25,
+      "markers": "ins={\"A\":5-6} {\"B\":8}"
+    }
+  ]
+}
