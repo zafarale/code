@@ -1,3 +1,23 @@
+const groups = [];
+const languages = ['Python', 'C'];
+const initialLanguage = new URL(window.location.href).searchParams.get('language');
+
+function selectLanguage(language) {
+  document.querySelectorAll('[data-lesson-language]').forEach((item) => {
+    item.hidden = item.dataset.lessonLanguage !== language;
+  });
+  for (const group of groups) group.selectLanguage(language);
+
+  const url = new URL(window.location.href);
+  url.searchParams.set('language', language.toLowerCase());
+  window.history.replaceState(null, '', url);
+  document.querySelectorAll('[data-language-link]').forEach((link) => {
+    const target = new URL(link.href);
+    target.searchParams.set('language', language.toLowerCase());
+    link.href = target.href;
+  });
+}
+
 for (const group of document.querySelectorAll('[data-example-group]')) {
   const panels = [...group.querySelectorAll(':scope > [data-example-panel]')];
   if (panels.length < 2) continue;
@@ -22,18 +42,23 @@ for (const group of document.querySelectorAll('[data-example-group]')) {
     return tab;
   });
 
-  function select(index, focus = false) {
+  function select(index) {
     tabs.forEach((tab, position) => {
       const active = position === index;
       tab.setAttribute('aria-selected', String(active));
       tab.tabIndex = active ? 0 : -1;
       panels[position].hidden = !active;
     });
-    if (focus) tabs[index].focus();
+  }
+
+  function choose(index) {
+    const language = panels[index].dataset.label;
+    if (languages.includes(language)) selectLanguage(language);
+    else select(index);
   }
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('click', () => choose(index));
     tab.addEventListener('keydown', (event) => {
       let next;
       if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
@@ -42,10 +67,18 @@ for (const group of document.querySelectorAll('[data-example-group]')) {
       if (event.key === 'End') next = tabs.length - 1;
       if (next !== undefined) {
         event.preventDefault();
-        select(next, true);
+        choose(next);
+        tabs[next].focus();
       }
     });
   });
+  groups.push({
+    selectLanguage(language) {
+      const index = panels.findIndex((panel) => panel.dataset.label === language);
+      select(index === -1 ? 0 : index);
+    },
+  });
   group.prepend(tablist);
-  select(0);
 }
+
+selectLanguage(languages.find((language) => language.toLowerCase() === initialLanguage) || languages[0]);

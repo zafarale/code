@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { parse } from 'parse5';
 import { buildLessons } from '../scripts/build-lessons.mjs';
 
@@ -57,6 +58,84 @@ test('additional source variants are rendered as language panels', async () => {
   } finally {
     await rm(outputDir, { recursive: true, force: true });
   }
+});
+
+test('both lessons render the pinned Python and C source in language panels', async () => {
+  const outputDir = await mkdtemp(join(tmpdir(), 'expression-lessons-'));
+  try {
+    await buildLessons({ outputDir });
+    for (const [page, exampleId] of [
+      ['index.html', 'starter-validation'],
+      ['problem-1-solution.html', 'solution-validation'],
+    ]) {
+      const doc = parse(await readFile(join(outputDir, page), 'utf8'));
+      const group = find(doc, (node) => attr(node, 'data-example-id') === exampleId)[0];
+      const panels = find(group, (node) => attr(node, 'data-example-panel') !== undefined);
+      assert.deepEqual(panels.map((panel) => attr(panel, 'data-label')), ['Python', 'C']);
+      for (const [index, source] of examples[exampleId].entries()) {
+        const expected = execFileSync('git', ['show', `${source.commit}:${source.path}`], { encoding: 'utf8' })
+          .split(/\r?\n/).slice(source.startLine - 1, source.endLine).join('\n')
+          .replace(/^[ \t]+$/gm, '');
+        const copyButton = find(panels[index], (node) => attr(node, 'data-code') !== undefined)[0];
+        assert.equal(attr(copyButton, 'data-code').replaceAll('\x7f', '\n'), expected);
+      }
+      if (page === 'index.html') {
+        const introductoryGroup = find(doc, (node) => attr(node, 'data-example-group') === 'function-example')[0];
+        assert.deepEqual(
+          find(introductoryGroup, (node) => attr(node, 'data-example-panel') !== undefined)
+            .map((node) => attr(node, 'data-label')),
+          ['Python', 'C'],
+        );
+      }
+    }
+  } finally {
+    await rm(outputDir, { recursive: true, force: true });
+  }
+});
+
+test('switching languages keeps syntax-highlighted code visible', async () => {
+  const contents = ['Python', 'C'].map((language) => ({ dataset: { lessonLanguage: language } }));
+  const highlightedCode = { dataset: { language: 'c' }, hidden: false };
+  const panels = ['Python', 'C'].map((language) => ({
+    dataset: { label: language },
+    setAttribute() {},
+    querySelector() { return {}; },
+  }));
+  const group = {
+    dataset: { exampleGroup: 'example-1' },
+    querySelectorAll() { return panels; },
+    prepend(tablist) { this.tabs = tablist.children; },
+  };
+  const document = {
+    createElement() {
+      return {
+        children: [],
+        setAttribute(name, value) { this[name] = value; },
+        addEventListener(name, callback) { this[name] = callback; },
+        append(child) { this.children.push(child); },
+      };
+    },
+    querySelectorAll(selector) {
+      return {
+        '[data-lesson-language]': contents,
+        '[data-language]': [highlightedCode],
+        '[data-example-group]': [group],
+      }[selector] || [];
+    },
+  };
+  const window = {
+    location: { href: 'https://example.test/lesson.html' },
+    history: { replaceState() {} },
+  };
+  const script = await readFile(new URL('../lessons/example-tabs.js', import.meta.url), 'utf8');
+  runInNewContext(script, { document, window, URL });
+  assert.equal(contents[0].hidden, false);
+  assert.equal(contents[1].hidden, true);
+  group.tabs[1].click();
+  assert.equal(contents[0].hidden, true);
+  assert.equal(contents[1].hidden, false);
+  assert.equal(highlightedCode.hidden, false);
+  assert.equal(group.tabs[1]['aria-selected'], 'true');
 });
 
 test('missing branch history and invalid source ranges fail the build', async () => {

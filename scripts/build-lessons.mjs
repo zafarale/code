@@ -106,7 +106,7 @@ export async function buildLessons({ outputDir = join(root, 'dist', 'lessons'), 
           const rendered = await renderCode(code, example.language, meta);
           panels.push(`<section data-example-panel data-label="${escapeHtml(example.label)}">${variants.length > 1 ? `<h3>${escapeHtml(example.label)}</h3>` : ''}${rendered}</section>`);
         }
-        html = `<div class="example-group" data-example-group="example-${++groupIndex}">${panels.join('')}</div>`;
+        html = `<div class="example-group" data-example-group="example-${++groupIndex}" data-example-id="${escapeHtml(exampleId)}">${panels.join('')}</div>`;
       } else {
         const code = descendants(node, (item) => item.tagName === 'code')[0];
         if (!code) throw new Error(`Missing code block in ${page}.`);

@@ -10,16 +10,17 @@ right sides. It does not yet understand or solve the expressions.
 ## Lessons
 
 [Open the interactive lessons](https://zafarale.github.io/code/) once GitHub
-Pages has been enabled and deployed. They introduce strings, functions,
-unpacking, errors, loops and tests using examples from this project.
+Pages has been enabled and deployed. They introduce programming ideas using
+Python and C examples. Choose a language in a code example; the explanations
+and checkout instructions follow that choice.
 
-The source pages in [`lessons/`](lessons/) work offline and do not change or
-execute the Python parser. To build the pages with highlighted code frames,
-install Node.js 20 or newer, then run:
+The source pages in [`lessons/`](lessons/) do not change or execute either
+parser. Build the pages to enable language switching and highlighted code
+frames. Install Node.js 20 or newer, then run:
 
 ```sh
 npm ci
-git fetch origin
+git fetch origin python c
 npm run build
 ```
 
@@ -31,8 +32,10 @@ from pinned commits on named remote branches. To add another language, add a
 variant to an existing example with its branch, full commit SHA, source path,
 line range, language, label and marker metadata. Fetch its branch history before
 building. Multiple variants appear as language tabs; the labels in the markers
-should match the surrounding explanation. Marker ranges count from the start of
-the snippet, while displayed line numbers match the original file.
+should match the surrounding explanation. To synchronize a new language across
+the lesson, add its language-specific explanations on both pages and include
+its label in `lessons/example-tabs.js`. Marker ranges
+count from the start of the snippet, while displayed line numbers match the original file.
 Keep the configured branches on `origin`: the build fails if a pinned commit is
 no longer reachable from its branch.
 
@@ -50,6 +53,9 @@ Source code lives in `src/`, and tests live in `tests/`. Run the tests with:
 ```sh
 uv run pytest
 ```
+
+For the C version, save your changes, run `git fetch origin c`, then
+`git switch c` and `make test`.
 
 For test-driven development, write a failing test, implement the smallest change
 that makes it pass, and then refactor.

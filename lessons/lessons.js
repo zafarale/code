@@ -19,7 +19,7 @@ function showSplit() {
   byId("split-output").textContent = JSON.stringify(pieces);
 }
 
-// This models the original Python function's checks, including its whitespace bug.
+// Model the shared starter behavior for inputs containing ordinary spaces.
 function checkEquation(text) {
   const parts = text.split("=");
   if (parts.length !== 2) {
@@ -28,7 +28,8 @@ function checkEquation(text) {
   const [left, right] = parts;
   if (!left) return { parts, error: "Missing left-hand expression" };
   if (!right) return { parts, error: "Missing right-hand expression" };
-  return { parts, left: left.trim(), right: right.trim() };
+  const trimSpaces = (side) => side.replace(/^ +| +$/g, "");
+  return { parts, left: trimSpaces(left), right: trimSpaces(right) };
 }
 
 function showEquation() {
@@ -39,7 +40,7 @@ function showEquation() {
   sides.hidden = Boolean(result.error);
   if (result.error) {
     feedback.className = "feedback error";
-    feedback.textContent = `ValueError: ${result.error}`;
+    feedback.textContent = `Rejected: ${result.error}`;
     return;
   }
   byId("equation-left").textContent = result.left || "(empty string)";
@@ -48,7 +49,7 @@ function showEquation() {
   feedback.className = `feedback ${emptySide ? "warning" : "success"}`;
   feedback.textContent = emptySide
     ? "The original parser accepted an empty side after stripping spaces. That's the bug."
-    : "The parser returns these two sides. It does not check or solve the expressions.";
+    : "The parser identifies these two sides. It does not check or solve the expressions.";
 }
 
 function tokenClass(value) {
@@ -99,27 +100,27 @@ function nextStep() {
     message = `Take the next item: expression = ${JSON.stringify(expression)}.`;
   } else if (currentInstruction === 0) {
     currentInstruction = 1;
-    message = "Start a try block: we'll watch for a ValueError.";
+    message = "Ask the parser to check the equation.";
   } else if (currentInstruction === 1) {
     currentInstruction = 2;
     message = result.error
-      ? `The parser raises ValueError: ${result.error}.`
-      : `The parser returns ${JSON.stringify([result.left, result.right])}; it does not raise an error.`;
+      ? `The parser rejects it: ${result.error}.`
+      : `The parser accepts it and identifies ${JSON.stringify([result.left, result.right])}.`;
   } else if (currentInstruction === 2) {
     currentInstruction = result.error ? 3 : 5;
     message = result.error
-      ? "The except block catches the expected ValueError."
-      : "No error was raised, so assert False fails the test.";
+      ? "The equation was rejected, as expected."
+      : "The invalid equation was accepted, so the test fails.";
     if (!result.error) finished = true;
   } else if (currentInstruction === 3) {
     currentInstruction = 4;
-    message = "Continue skips the assertion and goes to the next item.";
+    message = "Move on to the next example.";
   } else {
     currentExample += 1;
     if (currentExample === examples.length) {
       finished = true;
       currentInstruction = -1;
-      message = "Every example raised ValueError, so the test passes.";
+      message = "Every incomplete equation was rejected, so the test passes.";
     } else {
       currentInstruction = 0;
       message = `Take the next item: expression = ${JSON.stringify(examples[currentExample])}.`;

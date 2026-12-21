@@ -9,6 +9,16 @@
       "startLine": 5,
       "endLine": 14,
       "markers": "{\"A\":1} {\"B\":9}"
+    },
+    {
+      "label": "C",
+      "language": "c",
+      "branch": "c",
+      "commit": "20afb05f3e5c67f4d3e2fffd7b2ae3eaae982556",
+      "path": "src/ExpressionParser.c",
+      "startLine": 60,
+      "endLine": 74,
+      "markers": "{\"A\":8} {\"B\":12-15}"
     }
   ],
   "solution-validation": [
@@ -21,6 +31,16 @@
       "startLine": 10,
       "endLine": 25,
       "markers": "ins={\"A\":5-6} {\"B\":8}"
+    },
+    {
+      "label": "C",
+      "language": "c",
+      "branch": "c",
+      "commit": "66cca3c04d756834357495f83db7561fb4d6cff6",
+      "path": "src/ExpressionParser.c",
+      "startLine": 60,
+      "endLine": 70,
+      "markers": "ins={\"A\":2-5} {\"B\":9}"
     }
   ]
 }
