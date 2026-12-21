@@ -16,7 +16,7 @@ int main(void)
 
     const char *invalid[] = {
         "=x", "=10", "x+2", "x=", "10=", "=", "",
-        "   = 10", "x =   ", "x = 2 = 3"
+        "   = 10", "x =   ", "\t= 10", "x =\t", "x = 2 = 3"
     };
     for (size_t i = 0; i < sizeof(invalid) / sizeof(invalid[0]); i++) {
         char input[32];
@@ -28,6 +28,9 @@ int main(void)
     }
 
     assert(!parse_equation(NULL, &lhs, &rhs));
+    char input[] = "x=1";
+    assert(!parse_equation(input, NULL, &rhs));
+    assert(!parse_equation(input, &lhs, NULL));
     puts("C parser tests passed");
     return 0;
 }
