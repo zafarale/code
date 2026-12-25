@@ -60,6 +60,21 @@ test('additional source variants are rendered as language panels', async () => {
   }
 });
 
+test('build includes the scanner used by lesson 3', async () => {
+  const outputDir = await mkdtemp(join(tmpdir(), 'expression-lessons-'));
+  try {
+    await buildLessons({ outputDir });
+    const html = await readFile(join(outputDir, 'lesson-3.html'), 'utf8');
+    assert.match(html, /src="scanner\.js"/);
+    assert.equal(
+      await readFile(join(outputDir, 'scanner.js'), 'utf8'),
+      await readFile(new URL('../lessons/scanner.js', import.meta.url), 'utf8'),
+    );
+  } finally {
+    await rm(outputDir, { recursive: true, force: true });
+  }
+});
+
 test('both lessons render the pinned Python and C source in language panels', async () => {
   const outputDir = await mkdtemp(join(tmpdir(), 'expression-lessons-'));
   try {

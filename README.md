@@ -5,7 +5,10 @@ beginner-friendly project pairs hands-on code and tests with interactive lessons
 about the Python concepts behind them.
 
 The parser currently splits an equation such as `x + 2 = 10` into its left and
-right sides. It does not yet understand or solve the expressions.
+right sides. A separate `parse_expression` check accepts ASCII letters, digits,
+`+`, `-`, and ASCII whitespace, and raises `ValueError` for other characters.
+It does not check expression syntax or solve equations. The equation parser
+does not yet call this check.
 
 ## Lessons
 
@@ -62,6 +65,8 @@ that makes it pass, and then refactor.
 
 The lessons explore a whitespace validation bug from an earlier version, then
 continue with the [solution to problem 1](lessons/problem-1-solution.html).
+Continue with [lesson 2](lessons/lesson-2.html) to visualize the fix and
+[lesson 3](lessons/lesson-3.html) to explore character validation.
 Follow the published guide while checking out its commits: older versions of the
 project may not contain later guide pages locally. Save your changes before
 switching commits.
