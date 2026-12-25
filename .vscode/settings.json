@@ -1,0 +1,5 @@
+{
+  "cmake.ctest.allowParallelJobs": true,
+  "cmake.configureOnOpen": true,
+  "cmake.buildDirectory": "${workspaceFolder}/build/cmake"
+}

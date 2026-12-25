@@ -54,6 +54,9 @@ In VS Code, open the Run and Debug panel and choose **C: run parser tests**.
 This builds and runs `build/c/test_expression_parser`. The default test task is
 also available with **Terminal → Run Task → C: run tests**.
 
+With CMake Tools installed, open the Testing panel to see each C test as an
+individual green run button. CMake Tools uses `CMakeLists.txt` and CTest.
+
 `parse_equation` returns `true` for a valid equation and fills an array of four
 values: left start, left length, right start and right length. These indexes
 refer to the unchanged input. On failure it returns `false` and leaves the

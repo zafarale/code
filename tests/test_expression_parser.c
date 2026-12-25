@@ -3,6 +3,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 /* Check a side using its start index and length, without copying it. */
 static void assert_side(const char input[], int start, int length,
@@ -86,14 +87,39 @@ static void test_parse_expression(void)
     assert(!parse_expression("x=2"));
 }
 
-/* main runs each test; returning zero means they all passed. */
-int main(void)
+/* main runs every test without an argument, or one named test from CTest.
+   This makes the same executable useful from the command line and VS Code. */
+int main(int argument_count, char *arguments[])
 {
-    test_parse_algebraic_equation();
-    test_removes_surrounding_spaces();
-    test_rejects_incomplete_equations();
-    test_classify_character();
-    test_parse_expression();
-    puts("C parser tests passed");
-    return 0;
+    if (argument_count == 1) {
+        test_parse_algebraic_equation();
+        test_removes_surrounding_spaces();
+        test_rejects_incomplete_equations();
+        test_classify_character();
+        test_parse_expression();
+        puts("C parser tests passed");
+        return 0;
+    }
+
+    if (argument_count == 2) {
+        if (strcmp(arguments[1], "parse_algebraic_equation") == 0) {
+            test_parse_algebraic_equation();
+        } else if (strcmp(arguments[1], "removes_surrounding_spaces") == 0) {
+            test_removes_surrounding_spaces();
+        } else if (strcmp(arguments[1], "rejects_incomplete_equations") == 0) {
+            test_rejects_incomplete_equations();
+        } else if (strcmp(arguments[1], "classify_character") == 0) {
+            test_classify_character();
+        } else if (strcmp(arguments[1], "parse_expression") == 0) {
+            test_parse_expression();
+        } else {
+            fprintf(stderr, "Unknown test: %s\n", arguments[1]);
+            return 2;
+        }
+        puts("C parser test passed");
+        return 0;
+    }
+
+    fprintf(stderr, "Usage: test_expression_parser [test-name]\n");
+    return 2;
 }
