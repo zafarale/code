@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Lesson 2: clean before checking | Expression Lab</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to lesson</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">=</span> Expression Lab</a>
+    <span class="topbar-note">A beginner's field guide to programming</span>
+  </header>
+  <div class="page">
+    <aside class="sidebar" aria-label="Lesson navigation">
+      <p class="eyebrow">LESSON 2</p>
+      <nav>
+        <a href="problem-1-solution.html">← Problem 1 solution</a>
+        <a href="#problem">See the problem <span>01</span></a>
+        <a href="#solution">Understand the fix <span>02</span></a>
+        <a href="lesson-3.html">Next: characters →</a>
+      </nav>
+      <p class="eyebrow lesson-nav-heading">ALL LESSONS</p>
+      <nav aria-label="All lessons">
+        <a href="index.html">1. Python basics</a>
+        <a href="problem-1-solution.html">Problem 1 solution</a>
+        <a href="lesson-2.html" aria-current="page">2. Clean before checking</a>
+        <a href="lesson-3.html">3. Character validation</a>
+      </nav>
+    </aside>
+    <main id="main">
+      <section class="lesson" id="problem">
+        <div class="section-heading">
+          <div><p class="eyebrow">LESSON 2 / THE ORDER MATTERS</p><h1>Clean first.<br><em>Then check.</em></h1></div>
+          <p>Why did an equation with no left side get past the first parser?</p>
+        </div>
+        <p>In <code class="preserve-space">"   = 10"</code>, the left side contains spaces. It is not empty until those spaces are removed.</p>
+        <div class="two-column sequence">
+          <article class="workbench">
+            <p class="eyebrow">OLD ORDER / INCORRECT</p>
+            <h2>Check, then clean</h2>
+            <ol>
+              <li>Split: <code class="preserve-space">"   "</code> and <code class="preserve-space">" 10"</code></li>
+              <li>Check for empty sides: the spaces count as characters, so the check passes.</li>
+              <li>Remove surrounding spaces: <code>""</code> and <code>"10"</code></li>
+            </ol>
+            <p class="feedback warning">Result: an empty side is accepted.</p>
+          </article>
+          <article class="workbench">
+            <p class="eyebrow">FIXED ORDER / CORRECT</p>
+            <h2>Clean, then check</h2>
+            <ol>
+              <li>Split: <code class="preserve-space">"   "</code> and <code class="preserve-space">" 10"</code></li>
+              <li>Remove surrounding spaces: <code>""</code> and <code>"10"</code></li>
+              <li>Check for empty sides: the left side is empty.</li>
+            </ol>
+            <p class="feedback success">Result: the incomplete equation is rejected.</p>
+          </article>
+        </div>
+      </section>
+      <section class="lesson" id="solution">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE FIX</p><h2>Same idea, two languages.</h2></div>
+          <p>Python strips whitespace; the C version moves the boundaries past ordinary spaces. Both check for empty sides afterwards.</p>
+        </div>
+        <div class="concept-grid">
+          <article class="concept"><span class="concept-index">01</span><h3>Split</h3><p>Find exactly one equals sign and identify the two sides.</p></article>
+          <article class="concept"><span class="concept-index">02</span><h3>Clean</h3><p>Remove whitespace from the edges, not from the middle.</p></article>
+          <article class="concept"><span class="concept-index">03</span><h3>Check</h3><p>Reject the equation if either side is empty.</p></article>
+        </div>
+        <div class="callout"><strong>Try it yourself</strong><p>What happens to <code class="preserve-space">"x =   "</code>? What about <code>" x + 2 = 10 "</code>? Check both using the parser tests.</p></div>
+        <div class="end-note"><span class="end-symbol" aria-hidden="true">✓</span><div><h3>What comes next?</h3><p>Knowing that each side exists is a start. Next, look at the characters inside it.</p><a class="button button-primary" href="lesson-3.html">Explore characters →</a></div></div>
+      </section>
+      <footer><span>EXPRESSION LAB / LESSON 2</span><a href="#problem">Back to top ↑</a></footer>
+    </main>
+  </div>
+</body>
+</html>
