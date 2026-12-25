@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Python, one piece at a time | Expression Lab</title>
+  <title>Programming, one piece at a time | Expression Lab</title>
   <link rel="stylesheet" href="styles.css">
   <script src="lessons.js" defer></script>
 </head>
@@ -12,7 +12,7 @@
   <a class="skip-link" href="#main">Skip to lesson</a>
   <header class="topbar">
     <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">=</span> Expression Lab</a>
-    <span class="topbar-note">A beginner's field guide to Python</span>
+    <span class="topbar-note">A beginner's field guide to programming</span>
   </header>
 
   <div class="page" id="top">
@@ -20,8 +20,8 @@
       <p class="eyebrow">YOUR FIELD GUIDE</p>
       <nav>
         <a href="#start">The big picture <span>01</span></a>
-        <a href="#strings">Strings &amp; lists <span>02</span></a>
-        <a href="#functions">Functions &amp; tuples <span>03</span></a>
+        <a href="#strings">Strings &amp; pieces <span>02</span></a>
+        <a href="#functions">Functions &amp; results <span>03</span></a>
         <a href="#decisions">Decisions &amp; errors <span>04</span></a>
         <a href="#tests">Loops &amp; tests <span>05</span></a>
         <a href="#next">Looking ahead <span>06</span></a>
@@ -42,14 +42,15 @@
     <main id="main">
       <section class="hero" id="start">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="status-dot"></span> PYTHON BASICS · START HERE</p>
+          <p class="eyebrow"><span class="status-dot"></span> PROGRAMMING BASICS · START HERE</p>
           <h1>Big ideas.<br><em>Small pieces.</em></h1>
-          <p class="lead">Learn Python by taking an equation apart, one friendly idea at a time.</p>
+          <p class="lead">Learn programming by taking an equation apart, one friendly idea at a time.</p>
+          <p>Choose Python or C in a code example; the explanations follow your choice.</p>
           <a class="button button-primary" href="#strings">Start exploring <span aria-hidden="true">↗</span></a>
-          <p class="hero-footnote">No Python experience needed. Just curiosity.</p>
+          <p class="hero-footnote">No programming experience needed. Just curiosity.</p>
         </div>
         <div class="hero-visual" aria-label="An equation has two expressions: x plus 2, and 10">
-          <div class="visual-top"><span>THE BIG PICTURE</span><span>equation.py</span></div>
+          <div class="visual-top"><span>THE BIG PICTURE</span><span>one equation</span></div>
           <div class="equation"><span>x</span> <b>+</b> <span>2</span> <i>=</i> <span>10</span></div>
           <div class="visual-labels"><span>left side</span><span>right side</span></div>
           <div class="visual-bottom"><span class="tiny-square"></span> One equation. Two sides. Lots to learn.</div>
@@ -64,18 +65,18 @@
 
       <section class="lesson" id="strings">
         <div class="section-heading">
-          <div><p class="eyebrow">01 / BREAK IT DOWN</p><h2>Words, boxes &amp; lists</h2></div>
-          <p>Python can hold a piece of text, give it a name, and cut it into smaller pieces.</p>
+          <div><p class="eyebrow">01 / BREAK IT DOWN</p><h2>Words, boxes &amp; pieces</h2></div>
+          <p>A program can hold a piece of text, give it a name, and look at its pieces.</p>
         </div>
         <div class="concept-grid">
-          <article class="concept"><span class="concept-index">01</span><h3>A string is text</h3><p>Quotes tell Python that <code>"x + 2 = 10"</code> is text. It doesn't calculate it for us.</p></article>
-          <article class="concept"><span class="concept-index">02</span><h3>A variable is a label</h3><p><code>expression = "x + 2"</code> puts a name on a value, so we can use it again.</p></article>
-          <article class="concept"><span class="concept-index">03</span><h3>A list holds items</h3><p>Square brackets make a list, like <code>["x", "+", "2"]</code>. Each item has a position.</p></article>
+          <article class="concept"><span class="concept-index">01</span><h3>A string is text</h3><p>Quotes mark <code>"x + 2 = 10"</code> as text. The program doesn't calculate it for us.</p></article>
+          <article class="concept"><span class="concept-index">02</span><h3>A variable is a label</h3><p>A name such as <code>expression</code> lets us refer to a value again.</p></article>
+          <article class="concept"><span class="concept-index">03</span><h3>Items have positions</h3><p>We can look at the characters in a string one at a time. Their positions start at zero.</p></article>
         </div>
 
         <div class="workbench" id="split-lab">
-          <div class="workbench-header"><div><p class="eyebrow">TRY IT YOURSELF</p><h3>What does <code>split()</code> do?</h3></div><span class="tag">LIVE EXAMPLE</span></div>
-          <p>With no argument, <code>split()</code> cuts text wherever there is whitespace. Try adding or removing spaces.</p>
+          <div class="workbench-header"><div><p class="eyebrow">TRY IT YOURSELF</p><h3>Breaking text into pieces</h3></div><span class="tag">LIVE EXAMPLE</span></div>
+          <p>This browser model cuts text at whitespace. Try adding or removing spaces; it is an illustration, not the equation parser.</p>
           <label for="split-input">Your expression</label>
           <input id="split-input" type="text" value="x + 2" maxlength="100" autocomplete="off">
           <div class="examples" aria-label="Example expressions">
@@ -84,7 +85,7 @@
             <button type="button" data-example-for="split-input" data-value="12x + 25">12x + 25</button>
             <button type="button" data-example-for="split-input" data-value="3(x+2)">3(x+2)</button>
           </div>
-          <div class="result-label"><span>THE RESULT</span><code>expression.split()</code></div>
+          <div class="result-label"><span>THE RESULT</span></div>
           <div class="chips" id="split-chips" aria-live="polite"></div>
           <p class="output" id="split-output"></p>
           <p class="hint">No spaces? There is nowhere to split, so <code>"x+2"</code> stays in one piece.</p>
@@ -93,17 +94,27 @@
 
       <section class="lesson" id="functions">
         <div class="section-heading">
-          <div><p class="eyebrow">02 / GIVE IT A NAME</p><h2>Functions &amp; tuples</h2></div>
+          <div><p class="eyebrow">02 / GIVE IT A NAME</p><h2>Functions &amp; results</h2></div>
           <p>A function is a little machine: give it something, and it can give something back.</p>
         </div>
         <div class="two-column">
           <div>
             <h3>Meet <code>parse_equation</code></h3>
-            <p><code>def</code> defines a function. The name inside the parentheses, <code>expression</code>, is the input. <code>: str</code> is a type hint saying we expect text.</p>
-            <p><code>split("=")</code> cuts at the equals sign. <code>len(lhsrhs)</code> counts the pieces.</p>
+            <p>A function takes an input and does a job. Our parser finds the two sides of an equation.</p>
+            <div data-lesson-language="Python">
+              <p><code>def</code> defines a function. <code>expression</code> is its input, and <code>: str</code> says we expect text.</p>
+              <p><code>split("=")</code> cuts at the equals sign; <code>len(lhsrhs)</code> counts the pieces.</p>
+            </div>
+            <div data-lesson-language="C">
+              <p>The function reads an <code>expression</code> array and uses indexes to find each side.</p>
+              <p>It puts each side's start and length in <code>sides</code> and returns <code>true</code> when the equation is valid.</p>
+            </div>
             <div class="callout"><strong>Important distinction</strong><p>An <em>equation</em> has two sides joined by <code>=</code>. Each side is an <em>expression</em>. The parser splits sides; it doesn't solve the equation.</p></div>
           </div>
-          <div class="code-card" aria-label="Python example showing tuple unpacking">
+          <div class="example-group" data-example-group="function-example">
+            <section data-example-panel data-label="Python">
+              <h3>Python</h3>
+              <div class="code-card" aria-label="Python example showing tuple unpacking" data-ec-language="python" data-ec-title="tuple-example.py" data-ec-markers="&quot;lhs, rhs&quot;">
             <div class="code-header"><span>PYTHON</span><span>function → result</span></div>
             <pre><code><span class="code-muted"># A tuple holds the two sides.</span>
 sides = <span class="code-purple">("x + 2", "10")</span>
@@ -112,13 +123,25 @@ sides = <span class="code-purple">("x + 2", "10")</span>
 lhs, rhs = sides
 
 <span class="code-muted"># lhs is "x + 2"; rhs is "10"</span></code></pre>
+              </div>
+            </section>
+            <section data-example-panel data-label="C">
+              <h3>C</h3>
+              <div class="code-card" data-ec-language="c" data-ec-title="C: side positions">
+                <pre><code>/* For "  x + 2 = 10  ": */
+int sides[4] = {2, 5, 10, 2};
+/* Left: start 2, length 5.
+   Right: start 10, length 2. */</code></pre>
+              </div>
+            </section>
           </div>
         </div>
-        <div class="mini-lesson"><span class="mini-icon" aria-hidden="true">↳</span><p><strong>Tuple unpacking:</strong> Python can return a pair with <code>return lhs, rhs</code>. A comma makes the tuple; parentheses are optional here. On the receiving side, <code>lhs, rhs = ...</code> gives each item a name.</p></div>
+        <div class="mini-lesson" data-lesson-language="Python"><span class="mini-icon" aria-hidden="true">↳</span><p><strong>Tuple unpacking:</strong> Python can return a pair with <code>return lhs, rhs</code>. A comma makes the tuple; parentheses are optional here. On the receiving side, <code>lhs, rhs = ...</code> gives each item a name.</p></div>
+        <div class="mini-lesson" data-lesson-language="C"><span class="mini-icon" aria-hidden="true">↳</span><p><strong>Indexes and lengths:</strong> C keeps the original text. The four array slots describe where the left and right sides start and how long they are.</p></div>
 
         <div class="workbench" id="equation-lab">
           <div class="workbench-header"><div><p class="eyebrow">TRY IT YOURSELF</p><h3>Take an equation apart</h3></div><span class="tag">PARSER MODEL</span></div>
-          <p>See what an earlier version of the parser did with an equals sign. This browser example models the original code; it doesn't execute Python.</p>
+          <p>See what the starter parser did with an equals sign. This browser model uses ordinary spaces; it does not execute the parser.</p>
           <label for="equation-input">Your equation</label>
           <input id="equation-input" type="text" value="x + 2 = 10" maxlength="100" autocomplete="off">
           <div class="examples" aria-label="Example equations">
@@ -129,7 +152,7 @@ lhs, rhs = sides
             <button type="button" data-example-for="equation-input" data-value="x = 2 = 3">x = 2 = 3</button>
             <button type="button" data-example-for="equation-input" data-value="   = 10">spaces = 10</button>
           </div>
-          <div class="result-label"><span>AFTER SPLITTING</span><code>expression.split("=")</code></div>
+          <div class="result-label"><span>AFTER SPLITTING</span></div>
           <p class="output" id="equation-parts" aria-live="polite"></p>
           <div class="side-grid" id="equation-sides" hidden>
             <div><span>LEFT-HAND SIDE</span><strong id="equation-left"></strong></div>
@@ -142,10 +165,10 @@ lhs, rhs = sides
       <section class="lesson" id="decisions">
         <div class="section-heading">
           <div><p class="eyebrow">03 / MAKE A DECISION</p><h2>What if something's wrong?</h2></div>
-          <p>Programs make choices. When an equation is incomplete, our parser can raise an error.</p>
+          <p>Programs make choices. When an equation is incomplete, our parser rejects it.</p>
         </div>
         <div class="two-column">
-          <div class="code-card">
+          <div class="code-card" data-ec-example="starter-validation">
             <div class="code-header"><span>PYTHON</span><span>checking the input</span></div>
             <pre><code><span class="code-purple">if</span> len(lhsrhs) != 2:
     <span class="code-purple">raise</span> ValueError(
@@ -157,22 +180,29 @@ lhs, rhs = sides
           </div>
           <div>
             <h3>Read it like a sentence</h3>
-            <p><code>if</code> asks a question. <code>!=</code> means “is not equal to”. If the answer is yes, Python runs the indented lines.</p>
-            <p><code>not lhs</code> is true when <code>lhs</code> is an empty string. <code>raise ValueError</code> stops the function and reports a problem with the input.</p>
-            <div class="callout warning"><strong>A bug we're learning from</strong><p>A string of spaces isn't empty. The original parser checked before calling <code>strip()</code>, so it mistakenly accepted <code>"   = 10"</code>. A test catches this.</p></div>
+            <div data-lesson-language="Python">
+              <p hidden data-ec-explanation><strong>A</strong> checks the number of pieces. <strong>B</strong> checks the left side.</p>
+              <p><code>if</code> asks a question. <code>!=</code> means “is not equal to”. If the answer is yes, Python runs the indented lines.</p>
+              <p><code>not lhs</code> checks for an empty string; <code>raise ValueError</code> reports a problem.</p>
+            </div>
+            <div data-lesson-language="C">
+              <p><strong>A</strong> checks the side boundaries. <strong>B</strong> removes surrounding spaces afterwards.</p>
+              <p>Equal start and end indexes mean a side is empty. The function returns <code>false</code> to reject it.</p>
+            </div>
+            <div class="callout warning"><strong>A bug we're learning from</strong><p>Spaces still count as characters. Both starters check for an empty side before removing spaces, so they mistakenly accept <code>"   = 10"</code>. A test catches this.</p></div>
           </div>
         </div>
       </section>
 
       <section class="lesson" id="tests">
         <div class="section-heading">
-          <div><p class="eyebrow">04 / FOLLOW THE STEPS</p><h2>Loops, tests &amp; errors</h2></div>
+          <div><p class="eyebrow">04 / FOLLOW THE STEPS</p><h2>Examples &amp; tests</h2></div>
           <p>A test is a small check. It helps us see when our code does something unexpected.</p>
         </div>
         <div class="concept-grid">
-          <article class="concept"><span class="concept-index">01</span><h3>Loop through a list</h3><p><code>for expression in invalid_equations:</code> takes one item at a time and calls it <code>expression</code>.</p></article>
-          <article class="concept"><span class="concept-index">02</span><h3>Try, then catch</h3><p><code>try</code> runs the parser. If it raises <code>ValueError</code>, <code>except</code> catches it and <code>continue</code> goes to the next item.</p></article>
-          <article class="concept"><span class="concept-index">03</span><h3>Check the result</h3><p>If no error was raised, <code>assert False</code> fails the test. An <code>f"..."</code> string can put a value into its message.</p></article>
+          <article class="concept"><span class="concept-index">01</span><h3>Choose an example</h3><p>Give the parser an incomplete equation, such as <code>=x</code>.</p></article>
+          <article class="concept"><span class="concept-index">02</span><h3>Run the parser</h3><p>The parser should reject the incomplete equation.</p></article>
+          <article class="concept"><span class="concept-index">03</span><h3>Check the result</h3><p>If the parser accepts it instead, the test fails and shows us a problem.</p></article>
         </div>
 
         <div class="workbench" id="step-lab">
@@ -184,40 +214,46 @@ lhs, rhs = sides
             <div class="step-item" data-step-item="2"><span>THIRD</span><strong>spaces = 10</strong></div>
           </div>
           <div class="step-code" aria-label="Test instructions">
-            <div data-line="loop">for expression in invalid_equations:</div>
-            <div data-line="try">&nbsp;&nbsp;&nbsp;&nbsp;try:</div>
-            <div data-line="call">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;parse_equation(expression)</div>
-            <div data-line="except">&nbsp;&nbsp;&nbsp;&nbsp;except ValueError:</div>
-            <div data-line="continue">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;continue</div>
-            <div data-line="assert">&nbsp;&nbsp;&nbsp;&nbsp;assert False</div>
+            <div data-line="loop">Choose the next equation</div>
+            <div data-line="try">Ask the parser to check it</div>
+            <div data-line="call">Run the parser</div>
+            <div data-line="except">The parser rejected it</div>
+            <div data-line="continue">Try the next equation</div>
+            <div data-line="assert">Fail: the parser accepted an invalid equation</div>
           </div>
           <p class="step-message" id="step-message" aria-live="polite">Ready? Start with the first equation.</p>
           <div class="step-actions"><button class="button button-secondary" id="step-reset" type="button">Start over</button><button class="button button-primary" id="step-next" type="button">Next step <span aria-hidden="true">→</span></button></div>
         </div>
-        <div class="mini-lesson"><span class="mini-icon" aria-hidden="true">!</span><p><strong>What's <code>!r</code>?</strong> In an f-string, <code>{expression!r}</code> uses <code>repr(expression)</code>. It shows quotes and makes spaces easier to spot in an error message.</p></div>
+        <div class="mini-lesson" data-lesson-language="Python"><span class="mini-icon" aria-hidden="true">!</span><p><strong>Python:</strong> The test catches the expected <code>ValueError</code>. If no error is raised, it fails.</p></div>
+        <div class="mini-lesson" data-lesson-language="C"><span class="mini-icon" aria-hidden="true">!</span><p><strong>C:</strong> The test expects <code>parse_equation</code> to return <code>false</code>. If it returns <code>true</code>, the test fails.</p></div>
         <div class="workbench">
           <p class="eyebrow">YOUR TURN</p>
           <h3>Something to think about</h3>
           <details>
             <summary>Start from the problem commit</summary>
             <p>Save your changes first. Then, from the project folder, check out the starter code and run its tests:</p>
-            <div class="code-card"><pre><code>git switch --detach d61c37c
+            <div data-lesson-language="Python"><div class="code-card" data-ec-language="bash" data-ec-title="Python: start from the problem" data-ec-line-numbers="false"><pre><code>git fetch origin python
+git switch --detach d61c37c
 uv sync
-uv run pytest</code></pre></div>
+uv run pytest</code></pre></div></div>
+            <div data-lesson-language="C"><div class="code-card" data-ec-language="bash" data-ec-title="C: start from the problem" data-ec-line-numbers="false"><pre><code>git fetch origin c
+git switch --detach 20afb05f3e5c
+make test</code></pre></div></div>
             <p>The whitespace test fails at this commit. Keep the published guide open while switching commits: older checkouts may not contain the solution page locally.</p>
           </details>
           <p>The test expects <code>"   = 10"</code> and <code>"x =   "</code> to be rejected. In the original code, spaces made each missing side look like it contained something.</p>
           <ol>
-            <li>What does <code>"   ".strip()</code> return?</li>
+            <li>What remains of <code>"   "</code> after removing the spaces?</li>
             <li>When should the parser remove spaces: before or after it checks each side?</li>
             <li>What would you change in <code>parse_equation</code> to make the test pass without breaking <code>"x + 2 = 10"</code>?</li>
           </ol>
           <details>
             <summary>Need a hint?</summary>
-            <p>Look at where <code>lhs</code> and <code>rhs</code> are unpacked. Try removing their surrounding spaces before checking whether either one is empty.</p>
+            <p data-lesson-language="Python">Look at where <code>lhs</code> and <code>rhs</code> are unpacked. Remove surrounding spaces before checking whether either one is empty.</p>
+            <p data-lesson-language="C">Look at the side boundaries and the calls to <code>skip_leading_spaces</code> and <code>skip_trailing_spaces</code>. Move the empty-side check after those calls.</p>
           </details>
-          <p class="hint">These examples show the original code. They won't change when you edit the Python file.</p>
-          <p><a class="button button-primary" href="problem-1-solution.html">Continue to the solution <span aria-hidden="true">→</span></a></p>
+          <p class="hint">These examples show the starter code. They won't change when you edit your file.</p>
+          <p><a class="button button-primary" href="problem-1-solution.html" data-language-link>Continue to the solution <span aria-hidden="true">→</span></a></p>
         </div>
       </section>
 
@@ -235,11 +271,11 @@ uv run pytest</code></pre></div>
           <div class="chips" id="character-chips" aria-live="polite"></div>
           <div class="result-label result-divider"><span>ONE POSSIBLE GROUPING</span></div>
           <div class="chips" id="token-chips" aria-live="polite"></div>
-          <p class="hint">This simple illustration groups ASCII letters and digits. It is not part of the Python parser and is not a complete tokenizer.</p>
+          <p class="hint">This simple illustration groups ASCII letters and digits. It is not part of either parser and is not a complete tokenizer.</p>
         </div>
-        <div class="end-note"><span class="end-symbol" aria-hidden="true">✓</span><div><h3>Ready for lesson 2?</h3><p>See why the order of cleaning and checking matters.</p><a class="button button-primary" href="lesson-2.html">Continue to lesson 2 →</a></div></div>
+        <div class="end-note"><span class="end-symbol" aria-hidden="true">✓</span><div><h3>Keep experimenting.</h3><p>In test-driven development, write a test, see what happens, then improve the code.</p><p data-lesson-language="Python">Run your tests with <code>uv run pytest</code>.</p><p data-lesson-language="C">Run your tests with <code>make test</code>.</p><a class="button button-primary" href="lesson-2.html">Continue to lesson 2 (Python) →</a></div></div>
       </section>
-      <footer><span>EXPRESSION LAB / PYTHON FIELD GUIDE</span><a href="#top">Back to top ↑</a></footer>
+      <footer><span>EXPRESSION LAB / FIELD GUIDE</span><a href="#top">Back to top ↑</a></footer>
     </main>
   </div>
   <noscript><p class="noscript">The explanations work without JavaScript, but the interactive examples need it enabled.</p></noscript>
