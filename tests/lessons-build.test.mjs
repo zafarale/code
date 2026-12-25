@@ -39,6 +39,14 @@ test('build uses the pinned source lines with frames, markers and original line 
     assert.match(html, /--0:#[\da-fA-F]{6}/);
     assert.match(html, /class="frame has-title"/);
     assert.match(html, /A<\/strong> removes surrounding whitespace/);
+    assert.match(html, /href="lesson-2.html"/);
+    const lesson = await readFile(join(outputDir, 'lesson-3.html'), 'utf8');
+    assert.match(lesson, /src="scanner.js"/);
+    assert.match(lesson, /Validate the equation first/);
+    assert.equal(
+      await readFile(join(outputDir, 'scanner.js'), 'utf8'),
+      await readFile(new URL('../lessons/scanner.js', import.meta.url), 'utf8'),
+    );
   } finally {
     await rm(outputDir, { recursive: true, force: true });
   }
@@ -57,6 +65,36 @@ test('additional source variants are rendered as language panels', async () => {
   } finally {
     await rm(outputDir, { recursive: true, force: true });
   }
+});
+
+test('every lesson links to the full lesson sequence', async () => {
+  const outputDir = await mkdtemp(join(tmpdir(), 'expression-lessons-'));
+  try {
+    await buildLessons({ outputDir });
+    const pages = ['index.html', 'problem-1-solution.html', 'lesson-2.html', 'lesson-3.html'];
+    for (const page of pages) {
+      const doc = parse(await readFile(join(outputDir, page), 'utf8'));
+      const nav = find(doc, (node) => attr(node, 'aria-label') === 'All lessons')[0];
+      assert.ok(nav, `Missing lesson navigation in ${page}`);
+      const links = find(nav, (node) => node.tagName === 'a');
+      assert.deepEqual(links.map((link) => attr(link, 'href')), pages);
+      assert.equal(attr(links.find((link) => attr(link, 'href') === page), 'aria-current'), 'page');
+      if (page === 'index.html') {
+        assert.ok(find(doc, (node) => node.tagName === 'a' &&
+          attr(node, 'href') === 'lesson-2.html' && attr(node, 'class')?.includes('button-primary')).length);
+      }
+    }
+  } finally {
+    await rm(outputDir, { recursive: true, force: true });
+  }
+});
+
+test('scanner controls precede the growing output', async () => {
+  const lesson = parse(await readFile(new URL('../lessons/lesson-3.html', import.meta.url), 'utf8'));
+  const scanner = find(lesson, (node) => attr(node, 'id') === 'scanner')[0];
+  const nodes = find(scanner, (node) =>
+    attr(node, 'id') === 'scanner-next' || attr(node, 'id') === 'scanner-output');
+  assert.deepEqual(nodes.map((node) => attr(node, 'id')), ['scanner-next', 'scanner-output']);
 });
 
 test('missing branch history and invalid source ranges fail the build', async () => {

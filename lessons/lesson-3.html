@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Lesson 3: characters | Expression Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scanner.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to lesson</a>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">=</span> Expression Lab</a>
+    <span class="topbar-note">A beginner's field guide to programming</span>
+  </header>
+  <div class="page">
+    <aside class="sidebar" aria-label="Lesson navigation">
+      <p class="eyebrow">LESSON 3</p>
+      <nav>
+        <a href="lesson-2.html">← Clean before checking</a>
+        <a href="#characters">Characters <span>01</span></a>
+        <a href="#scanner">Try the scanner <span>02</span></a>
+        <a href="#practice">Your turn <span>03</span></a>
+      </nav>
+      <p class="eyebrow lesson-nav-heading">ALL LESSONS</p>
+      <nav aria-label="All lessons">
+        <a href="index.html">1. Python basics</a>
+        <a href="problem-1-solution.html">Problem 1 solution</a>
+        <a href="lesson-2.html">2. Clean before checking</a>
+        <a href="lesson-3.html" aria-current="page">3. Character validation</a>
+      </nav>
+    </aside>
+    <main id="main">
+      <section class="lesson" id="characters">
+        <div class="section-heading">
+          <div><p class="eyebrow">LESSON 3 / LOOK CLOSER</p><h1>One character<br><em>at a time.</em></h1></div>
+          <p>Each side of an equation is text. A loop can visit its characters one by one.</p>
+        </div>
+        <div class="workbench">
+          <h3>Inside <code>2x+12</code></h3>
+          <div class="chips" aria-label="2 digit, x variable, plus operator, 1 digit, 2 digit">
+            <span class="chip chip-number">2</span><span class="chip chip-letter">x</span><span class="chip chip-symbol">+</span><span class="chip chip-number">1</span><span class="chip chip-number">2</span>
+          </div>
+          <p class="hint">A character is one piece of text. Later, we can group <code>1</code> and <code>2</code> into the number <code>12</code>.</p>
+        </div>
+        <div class="concept-grid">
+          <article class="concept"><span class="concept-index">DIGIT</span><h3>0 to 9</h3><p>For example, <code>2</code> is a digit.</p></article>
+          <article class="concept"><span class="concept-index">VARIABLE</span><h3>A letter</h3><p>For example, <code>x</code> is a variable.</p></article>
+          <article class="concept"><span class="concept-index">OPERATOR</span><h3>+ or -</h3><p>These are the operators we recognise for now.</p></article>
+        </div>
+        <p>Spaces are <strong>WHITESPACE</strong>. Anything else, such as <code>@</code>, is <strong>UNKNOWN</strong>. For this lesson, letters and digits are ASCII.</p>
+        <h3>Test a few characters</h3>
+        <div class="two-column">
+          <div class="code-card" data-ec-language="python" data-ec-title="Python tests"><pre><code>assert classify_character("2") == "DIGIT"
+assert classify_character("x") == "VARIABLE"
+assert classify_character("+") == "OPERATOR"
+assert classify_character("-") == "OPERATOR"
+assert classify_character(" ") == "WHITESPACE"
+assert classify_character("@") == "UNKNOWN"</code></pre></div>
+          <div class="code-card" data-ec-language="c" data-ec-title="C tests"><pre><code>assert(classify_character('2') == DIGIT);
+assert(classify_character('x') == VARIABLE);
+assert(classify_character('+') == OPERATOR);
+assert(classify_character('-') == OPERATOR);
+assert(classify_character(' ') == WHITESPACE);
+assert(classify_character('@') == UNKNOWN);</code></pre></div>
+        </div>
+        <p>Python uses strings for category names. C uses named values; single quotes such as <code>'x'</code> represent one character.</p>
+      </section>
+      <section class="lesson" id="scanner">
+        <div class="section-heading"><div><p class="eyebrow">FOLLOW ALONG</p><h2>Meet the scanner.</h2></div><p>Step through an expression to see each classification.</p></div>
+        <div class="workbench">
+          <label for="scanner-input">Your expression</label>
+          <input id="scanner-input" value="2x + 12" maxlength="100" autocomplete="off">
+          <div class="result-label"><span>CHARACTERS · SPACE IS SHOWN AS ␠</span></div>
+          <div class="chips" id="scanner-characters"></div>
+          <p class="output" id="scanner-current" aria-live="polite"></p>
+          <div class="step-actions"><button class="button button-secondary" id="scanner-reset" type="button">Restart</button><button class="button button-primary" id="scanner-next" type="button">Next character →</button></div>
+          <div class="result-label"><span>SCANNER OUTPUT</span></div>
+          <div class="output" id="scanner-output" aria-live="polite"></div>
+          <p class="hint">This is a browser model; it does not run the parser. Try <code>x + @</code> too.</p>
+        </div>
+      </section>
+      <section class="lesson" id="practice">
+        <div class="section-heading"><div><p class="eyebrow">YOUR TURN</p><h2>Validate the equation first.</h2></div><p>Put the two checks together, one step at a time.</p></div>
+        <div class="workbench">
+          <h3>First, check an expression</h3>
+          <p>In Python, this loop reports the first unknown character. The C version returns <code>false</code> instead. Neither function checks whether the characters form valid maths.</p>
+          <div class="code-card" data-ec-language="python" data-ec-title="Python expression check"><pre><code>def parse_expression(expression: str):
+    for character in expression:
+        category = classify_character(character)
+        if category == "UNKNOWN":
+            raise ValueError(f"Invalid character: {character!r}")
+
+    return expression</code></pre></div>
+          <ol>
+            <li>Use <code>parse_equation</code> first. It checks for one <code>=</code> and two non-empty sides.</li>
+            <li>Only if that succeeds, check each side for unknown characters using the classifier.</li>
+            <li>Write tests: <code>2x + 12 = 10</code> should pass; <code>x @ 2 = 10</code> and <code>x = </code> should fail.</li>
+          </ol>
+          <details><summary>Need a hint?</summary><p>Keep equation validation and character validation as separate steps. In Python the equation parser returns two strings. In C it returns indexes and lengths into the original string, so use those boundaries to visit each side's characters.</p></details>
+          <p class="hint">The current functions are separate: <code>parse_equation</code> does not yet call <code>parse_expression</code>. Character checks alone do not prove that the maths or expression syntax is valid.</p>
+        </div>
+      </section>
+      <footer><span>EXPRESSION LAB / LESSON 3</span><a href="#characters">Back to top ↑</a></footer>
+    </main>
+  </div>
+  <noscript><p class="noscript">The scanner needs JavaScript. The lesson text is still available.</p></noscript>
+</body>
+</html>

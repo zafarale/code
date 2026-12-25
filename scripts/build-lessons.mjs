@@ -137,7 +137,7 @@ export async function buildLessons({ outputDir = join(root, 'dist', 'lessons'), 
     head.childNodes.push(...additions);
     await writeFile(join(outputDir, page), serialize(document));
   }
-  for (const asset of ['styles.css', 'lessons.js', 'example-tabs.js']) {
+  for (const asset of ['styles.css', 'lessons.js', 'scanner.js', 'example-tabs.js']) {
     await copyFile(join(lessonDir, asset), join(outputDir, asset));
   }
 }

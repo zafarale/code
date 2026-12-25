@@ -3,6 +3,42 @@
 /* A negative value cannot be an index, so it can signal an invalid equation. */
 static const int INVALID = -1;
 
+CharacterCategory classify_character(char character)
+{
+    /* A digit is one of the ten ASCII characters 0 through 9. */
+    if (character >= '0' && character <= '9') {
+        return DIGIT;
+    }
+    /* A variable is one ASCII letter, in either lowercase or uppercase. */
+    if ((character >= 'a' && character <= 'z') ||
+        (character >= 'A' && character <= 'Z')) {
+        return VARIABLE;
+    }
+    /* These are the only operators in this beginner parser. */
+    if (character == '+' || character == '-') {
+        return OPERATOR;
+    }
+    /* C represents whitespace as several separate character values. */
+    if (character == ' ' || character == '\t' || character == '\n' ||
+        character == '\r' || character == '\f' || character == '\v') {
+        return WHITESPACE;
+    }
+    /* Every other character is unknown until a later lesson adds support. */
+    return UNKNOWN;
+}
+
+bool parse_expression(const char expression[])
+{
+    /* C strings end at '\0', so the loop visits every real character. */
+    for (int index = 0; expression[index] != '\0'; index++) {
+        /* Unknown characters cannot belong to a valid beginner expression. */
+        if (classify_character(expression[index]) == UNKNOWN) {
+            return false;
+        }
+    }
+    return true;
+}
+
 /* Find the index and check that there is exactly one equals sign.
    A C string ends with '\0'; indexes start at zero. */
 static int find_equals(const char expression[])

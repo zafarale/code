@@ -64,12 +64,36 @@ static void test_rejects_incomplete_equations(void)
     assert_rejected("x =   ");
 }
 
+static void test_classify_character(void)
+{
+    /* Check each category and the unknown category. */
+    assert(classify_character('2') == DIGIT);
+    assert(classify_character('x') == VARIABLE);
+    assert(classify_character('Z') == VARIABLE);
+    assert(classify_character('+') == OPERATOR);
+    assert(classify_character('-') == OPERATOR);
+    assert(classify_character(' ') == WHITESPACE);
+    assert(classify_character('\t') == WHITESPACE);
+    assert(classify_character('@') == UNKNOWN);
+    assert(classify_character('=') == UNKNOWN);
+}
+
+static void test_parse_expression(void)
+{
+    assert(parse_expression("2x + 12"));
+    assert(parse_expression("x - 2"));
+    assert(!parse_expression("x + @"));
+    assert(!parse_expression("x=2"));
+}
+
 /* main runs each test; returning zero means they all passed. */
 int main(void)
 {
     test_parse_algebraic_equation();
     test_removes_surrounding_spaces();
     test_rejects_incomplete_equations();
+    test_classify_character();
+    test_parse_expression();
     puts("C parser tests passed");
     return 0;
 }

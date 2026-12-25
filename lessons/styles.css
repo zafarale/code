@@ -28,11 +28,13 @@ button { cursor: pointer; }
 .brand-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: #b7a3ff; color: #171126; font-size: 24px; line-height: 1; }
 .topbar-note { color: var(--muted); font-size: .79rem; }
 .page { max-width: 1500px; margin: auto; display: grid; grid-template-columns: 235px minmax(0, 1fr); }
-.sidebar { position: sticky; top: 0; align-self: start; height: 100vh; display: flex; flex-direction: column; padding: 48px 24px 28px 28px; border-right: 1px solid var(--line); }
+.sidebar { position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; padding: 48px 24px 28px 28px; border-right: 1px solid var(--line); }
 .eyebrow { margin: 0 0 13px; color: var(--purple); font-size: .68rem; font-weight: 750; letter-spacing: .13em; }
 .sidebar nav { display: grid; gap: 5px; }
 .sidebar nav a { display: flex; justify-content: space-between; gap: 12px; padding: 10px 11px; border-radius: 8px; color: #d3dae7; text-decoration: none; font-size: .85rem; }
 .sidebar nav a:hover { background: var(--surface); color: white; }
+.sidebar nav a[aria-current="page"] { color: var(--purple); font-weight: 700; }
+.sidebar .lesson-nav-heading { margin-top: 24px; }
 .sidebar nav a span { color: #98a4b7; font-size: .7rem; }
 .sidebar-note { display: flex; gap: 10px; margin-top: auto; padding: 16px 13px; border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: .76rem; line-height: 1.5; }
 .sidebar-note p { margin: 0; }
@@ -96,9 +98,15 @@ input { width: 100%; min-height: 48px; padding: 11px 14px; border: 1px solid #68
 .chip-number { color: var(--blue); border-color: #3a5884; }
 .chip-letter { color: var(--mint); border-color: #37675e; }
 .chip-symbol { color: var(--yellow); border-color: #75603d; }
+.scanner-active { border: 2px solid var(--purple); background: #29243d; }
+#scanner-output { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.sequence .workbench { margin-top: 0; }
+.sequence li { margin: 12px 0; color: var(--muted); }
+.sequence code { white-space: pre-wrap; }
 .output { min-height: 1.6em; margin: 12px 0; color: #e2e8f4; font: .83rem/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 .workbench .hint { margin: 16px 0 0; color: #c2cadd; font-size: .82rem; }
 .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: start; }
+.two-column > * { min-width: 0; }
 .two-column p { font-size: .92rem; }
 .code-card { overflow: hidden; min-width: 0; border: 1px solid #384153; border-radius: 12px; background: #0a0e16; }
 .code-header { display: flex; justify-content: space-between; gap: 12px; padding: 13px 17px; border-bottom: 1px solid #283142; color: #aab4c4; font: .65rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
